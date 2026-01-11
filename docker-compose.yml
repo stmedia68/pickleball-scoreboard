@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - SECRET_KEY=your_secret_key_here
+      - DATABASE_URL=sqlite:////app/instance/pickleball.db
+      - GOOGLE_CLIENT_ID=your_google_client_id
+      - GOOGLE_CLIENT_SECRET=your_google_client_secret
+    restart: always

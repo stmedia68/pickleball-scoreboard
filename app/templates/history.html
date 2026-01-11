@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Lịch sử Trận đấu{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 style="margin-bottom: 2rem; color: var(--primary-color);">Lịch sử Trận đấu</h1>
+
+    {% if matches %}
+    <div class="card">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 2px solid #eee; text-align: left;">
+                    <th style="padding: 1rem;">Ngày</th>
+                    <th style="padding: 1rem;">Đội A</th>
+                    <th style="padding: 1rem;">Tỷ số</th>
+                    <th style="padding: 1rem;">Đội B</th>
+                    <th style="padding: 1rem;">Trạng thái</th>
+                    <th style="padding: 1rem;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for match in matches %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 1rem;">{{ match.date.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td style="padding: 1rem; font-weight: 500;">{{ match.team_a_name }}</td>
+                    <td style="padding: 1rem; font-weight: bold; color: var(--primary-color);">
+                        {{ match.sets_won_a }} - {{ match.sets_won_b }}
+                        <span style="font-size: 0.8rem; color: #666; font-weight: normal;">({{ match.score_a }}-{{
+                            match.score_b }})</span>
+                    </td>
+                    <td style="padding: 1rem; font-weight: 500;">{{ match.team_b_name }}</td>
+                    <td style="padding: 1rem;">
+                        {% if match.is_finished %}
+                        <span style="color: var(--success-color);">Hoàn thành</span>
+                        {% else %}
+                        <span style="color: var(--warning-color);">Đang đấu</span>
+                        {% endif %}
+                    </td>
+                    <td style="padding: 1rem;">
+                        <a href="{{ url_for('main.export_pdf', match_id=match.id) }}" class="btn btn-sm btn-outline"
+                            target="_blank">
+                            Tải PDF
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align: center; color: var(--text-secondary); margin-top: 3rem;">
+        <p>Chưa có trận đấu nào được lưu.</p>
+        <a href="/scoreboard" class="btn btn-primary" style="margin-top: 1rem;">Bắt đầu trận mới</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

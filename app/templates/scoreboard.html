@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Bảng điểm{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Settings / Info Panel -->
+    <div class="game-controls card">
+        <div class="control-group">
+            <label>Chế độ:</label>
+            <select id="scoringMode">
+                <option value="side_out">Side-out Scoring</option>
+                <option value="rally">Rally Scoring</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label>Điểm thắng:</label>
+            <input type="number" id="targetScore" value="11" min="1" style="width: 60px;">
+        </div>
+        <div class="control-group">
+            <button id="resetGameBtn" class="btn btn-outline btn-sm">Reset Game</button>
+            <button id="saveMatchBtn" class="btn btn-primary btn-sm">Lưu Kết Quả</button>
+            <button id="saveMatchBtn" class="btn btn-primary btn-sm">Lưu Kết Quả</button>
+            <a id="exportPdfBtn" href="#" class="btn btn-outline btn-sm" style="display: none;" target="_blank">Xuất
+                PDF</a>
+        </div>
+        <div class="control-group" style="border-left: 1px solid #ddd; padding-left: 1rem;">
+            <input type="file" id="excelInput" accept=".xlsx" style="font-size: 0.8rem; width: 180px;">
+        </div>
+    </div>
+
+    <!-- Main Scoreboard -->
+    <div class="scoreboard">
+        <!-- Team A -->
+        <div class="team team-a" id="teamA">
+            <input type="text" class="team-name" value="Team A" id="teamAName">
+            <div class="score-display" id="scoreA">0</div>
+            <div class="match-score">Sets: <span id="setsA">0</span></div>
+            <div class="team-controls">
+                <button class="btn btn-score" onclick="game.adjustScore('A', 1)">+</button>
+                <button class="btn btn-score" onclick="game.adjustScore('A', -1)">-</button>
+            </div>
+            <div class="server-indicator" id="serverIndicatorA">SERVER</div>
+        </div>
+
+        <!-- Middle Info -->
+        <div class="game-info">
+            <div class="server-box">
+                <div class="server-num" id="serverNum">1</div>
+                <span class="label">Server</span>
+            </div>
+            <div class="info-text" id="gameStatus">Start Game</div>
+            <button class="btn btn-outline" id="switchSidesBtn" onclick="game.switchSides()">Đổi Sân</button>
+        </div>
+
+        <!-- Team B -->
+        <div class="team team-b" id="teamB">
+            <input type="text" class="team-name" value="Team B" id="teamBName">
+            <div class="score-display" id="scoreB">0</div>
+            <div class="match-score">Sets: <span id="setsB">0</span></div>
+            <div class="team-controls">
+                <button class="btn btn-score" onclick="game.adjustScore('B', 1)">+</button>
+                <button class="btn btn-score" onclick="game.adjustScore('B', -1)">-</button>
+            </div>
+            <div class="server-indicator" id="serverIndicatorB" style="display:none;">SERVER</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/scoreboard.js') }}"></script>
+{% endblock %}
